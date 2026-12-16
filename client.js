@@ -18,6 +18,10 @@ window.__ModuleLoader__.load({
     // Usage only moves while a turn runs, so refreshes are driven by completed turns
     // instead of a timer; this gap keeps a burst of turn ends from hammering the CLI.
     const TURN_REFRESH_GAP_MS = 45 * 1000
+    // The footer action is re-registered whenever the sidebar recomposes (new turn, session
+    // switch, plugin reload), which remounts the meter and would otherwise paint "-- used"
+    // until the next response arrives. Keep the last good payload for the life of the page.
+    let lastGood = null
     const turnEndListeners = new Set()
     function subscribeTurnEnd(listener) {
       turnEndListeners.add(listener)
@@ -217,12 +221,11 @@ window.__ModuleLoader__.load({
     }
 
     function useUsage() {
-      const [state, setState] = React.useState({
-        status: 'loading',
-        data: null,
-        error: null,
-        fetchedAt: null,
-      })
+      const [state, setState] = React.useState(() =>
+        lastGood
+          ? { status: 'ready', data: lastGood.data, error: null, fetchedAt: lastGood.fetchedAt }
+          : { status: 'loading', data: null, error: null, fetchedAt: null },
+      )
       const abortRef = React.useRef(null)
       const inFlightRef = React.useRef(false)
       const aliveRef = React.useRef(true)
@@ -281,11 +284,15 @@ window.__ModuleLoader__.load({
           }
           if (!aliveRef.current) return
           if (payload && payload.ok === true) {
+            lastGood = {
+              data: payload,
+              fetchedAt: typeof payload.fetchedAt === 'number' ? payload.fetchedAt : Date.now(),
+            }
             setState({
               status: 'ready',
               data: payload,
               error: null,
-              fetchedAt: typeof payload.fetchedAt === 'number' ? payload.fetchedAt : Date.now(),
+              fetchedAt: lastGood.fetchedAt,
             })
             return
           }
@@ -522,8 +529,8 @@ window.__ModuleLoader__.load({
         const primary = pickPrimary(state.data)
         const pct = percentOf(primary)
         const error = state.error
-        const failing = Boolean(error)
-        const ringPercent = failing ? null : pct
+        // A failed refresh keeps the last known percentage on screen; the card says what failed.
+        const ringPercent = pct
         const waveShare = ringPercent === null ? 0 : Math.min(100, Math.max(0, ringPercent))
         const busy = state.status === 'loading' || state.status === 'refreshing'
         const title = buildTitle({ text, language, state, primary, pct })

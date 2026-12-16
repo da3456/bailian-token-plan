@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Model Studio Token Plan meter",
+    "description": "Shows Alibaba Cloud Model Studio Token Plan usage beside Settings in the sidebar, with monthly, weekly, and 5-hour quota windows, reset times, and days remaining. Reads the local Alibaba Cloud CLI command `aliyun bl usage token-plan`; the CLI signs in to Alibaba Cloud and the plugin stores no credentials. Usage is read when the panel opens and again at the end of every chat turn, at most once every 45 seconds, and the panel has its own Refresh action. Requires the CLI and `aliyun bl auth login`. The command does not expose the billing subscription end date; that date remains in the Model Studio console."
+  }
+}

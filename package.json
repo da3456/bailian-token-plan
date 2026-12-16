@@ -1,0 +1,49 @@
+{
+  "name": "@local/bailian-token-plan",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "main": "./index.js",
+  "description": "Alibaba Cloud Model Studio Token Plan usage meter in the DSH sidebar footer action above Settings, read through the local Alibaba Cloud CLI.",
+  "license": "MIT",
+  "keywords": [
+    "deepseek-harness",
+    "dsh-plugin",
+    "model-studio",
+    "token-plan",
+    "usage"
+  ],
+  "homepage": "https://github.com/da3456/bailian-token-plan#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/da3456/bailian-token-plan.git"
+  },
+  "engines": {
+    "dsh": "^0.3.0-rc.3"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": ["@deepseek-ai/dsh-client-ui-sidebar", "@deepseek-ai/dsh-client-ui-primitives"],
+      "external": ["@deepseek-ai/dsh-client-ui-primitives"]
+    }
+  }
+}

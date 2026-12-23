@@ -10,7 +10,7 @@
 git+https://github.com/da3456/bailian-token-plan.git#<提交 SHA>
 ```
 
-在 Plugins 里移除旧的 `bailian-token-plan`，再把上面的地址交给 `plugin_manager` 的 `install_bundle`（或 Plugins 页的添加插件）安装。`package.json` 里的 `engines.dsh` 锁定了 `^0.3.0-rc.3`，DSH 版本不匹配时会拒绝加载而不是静默出错。
+在 Plugins 里移除旧版（插件行 `bailian-token-plan`，包括此前安装的 `@local/bailian-token-plan`），再把上面的地址交给 `plugin_manager` 的 `install_bundle`（或 Plugins 页的添加插件）安装。当前包名为 `@da3456/bailian-token-plan`，`package.json` 里的 `engines.dsh` 要求 `^0.4.0-alpha.1`（已在 0.4.0-alpha.1 验证）；DSH 版本不匹配时会拒绝加载而不是静默出错。
 
 ## 前提
 

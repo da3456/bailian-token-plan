@@ -1,5 +1,5 @@
 window.__ModuleLoader__.load({
-  id: '@local/bailian-token-plan',
+  id: '@da3456/bailian-token-plan',
   factory(require) {
     const React = require('react')
     const h = React.createElement

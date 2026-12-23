@@ -1,4 +1,4 @@
 # Adds the Bailian Token Plan meter to the sidebar footer of every session.
 - insert:
     - id: bailian-token-plan
-      name: '@local/bailian-token-plan'
+      name: '@da3456/bailian-token-plan'

@@ -1,6 +1,6 @@
 {
-  "name": "@local/bailian-token-plan",
-  "version": "0.2.1",
+  "name": "@da3456/bailian-token-plan",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
   "main": "./index.js",
@@ -19,7 +19,7 @@
     "url": "git+https://github.com/da3456/bailian-token-plan.git"
   },
   "engines": {
-    "dsh": "^0.3.0-rc.3"
+    "dsh": "^0.4.0-alpha.1"
   },
   "exports": {
     ".": "./index.js",

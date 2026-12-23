@@ -33,6 +33,8 @@ git+https://github.com/da3456/bailian-token-plan.git#<提交 SHA>
 $env:ALIYUN_CLI = 'D:\application\AliyunCLI\aliyun.exe'
 ```
 
+如果 `aliyun bl` 报 `invalid managed bl path ...\.aliyun\bl\bin`，确认该目录下的 `bl.exe` 存在即可；插件会在未设置 `ALIBABA_CLOUD_BL_EXEC_PATH` 时，自动用阿里云 CLI 官方支持的这个环境变量指向该托管可执行文件，不需要你手动配置。
+
 ## 显示内容
 
 - 宽侧栏：24×24 圆环 + `Model Studio 94.3%`。

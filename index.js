@@ -27,6 +27,7 @@ const CLI_ARGS = [
   '--biz-from',
   'dsh-bailian-token-plan',
 ]
+const BL_EXEC_ENV = 'ALIBABA_CLOUD_BL_EXEC_PATH'
 
 export const inject = ['webServer', 'subprocess']
 
@@ -47,6 +48,7 @@ export function apply(ctx) {
           timeout: CLI_TIMEOUT_MS,
           windowsHide: true,
           maxBuffer: MAX_BUFFER,
+          env: cliEnvironment(),
         },
         (error, stdout, stderr) => {
           if (settled) return
@@ -161,6 +163,22 @@ export function apply(ctx) {
     },
     'bailian-token-plan: usage route',
   )
+}
+
+// The standalone bl updater can replace ~/.aliyun/bl/bin with a junction that the
+// aliyun host rejects as "invalid managed bl path". Point the host at the same
+// official managed binary through its documented external-executable override.
+function cliEnvironment() {
+  if (process.env[BL_EXEC_ENV]?.trim()) return process.env
+  const managedBl = join(
+    homedir(),
+    '.aliyun',
+    'bl',
+    'bin',
+    process.platform === 'win32' ? 'bl.exe' : 'bl',
+  )
+  if (!existsSync(managedBl)) return process.env
+  return { ...process.env, [BL_EXEC_ENV]: managedBl }
 }
 
 async function resolveCliPath(ctx) {
